@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Windah Basudara | Streamer Profile</title>
+   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #080d18, #111827);
+      color: #f8fafc;
+      line-height: 1.6;
+    }
+
+    /* PROMO BANNER */
+    .top-banner {
+      background: linear-gradient(to right, #dc2626, #991b1b);
+      color: white;
+      text-align: center;
+      padding: 12px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      background: #111827;
+      padding: 18px 5%;
+      border-bottom: 1px solid #293244;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .nav-logo {
+      color: #ef4444;
+      font-size: 26px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .nav-menu {
+      display: flex;
+      gap: 30px;
+      list-style: none;
+    }
+
+    .nav-menu a {
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .nav-menu a:hover {
+      color: #ef4444;
+    }
+
+    /* MAIN */
+    main {
+      width: 90%;
+      max-width: 1450px;
+      margin: 35px auto;
+    }
+
+    /* PROFILE */
+    .profile-section {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 25px;
+      margin-bottom: 35px;
+    }
+
+    .bio {
+      display: flex;
+      gap: 22px;
+      background: #141e30;
+      border: 1px solid #273449;
+      padding: 22px;
+      border-radius: 15px;
+      align-items: center;
+    }
+
+    .bio img {
+      width: 220px;
+      height: 310px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .bio-content h2 {
+      font-size: 30px;
+      margin-bottom: 8px;
+    }
+
+    .verified {
+      color: #ef4444;
+    }
+
+    .bio-content h4 {
+      color: #94a3b8;
+      margin-bottom: 15px;
+    }
+
+    .bio-content p {
+      font-size: 14px;
+      margin-bottom: 12px;
+      color: #d1d5db;
+    }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      border-radius: 15px;
+      overflow: hidden;
+      min-height: 310px;
+      border: 1px solid #293449;
+    }
+
+    .hero img {
+      width: 100%;
+      height: 100%;
+      min-height: 310px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .live-badge {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      background: #dc2626;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 800;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      50% {
+        opacity: 0.7;
+      }
+    }
+
+    /* SCHEDULE */
+    .schedule {
+      display: grid;
+      grid-template-columns: 1fr 2fr 1fr;
+      align-items: center;
+      gap: 20px;
+      background: #111827;
+      padding: 25px;
+      border: 1px dashed #ef4444;
+      border-radius: 15px;
+      margin-bottom: 50px;
+    }
+
+    .schedule-title {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .schedule-title .icon {
+      font-size: 42px;
+    }
+
+    .schedule-title h3 {
+      font-size: 25px;
+    }
+
+    .schedule-info {
+      border-left: 2px solid #ef4444;
+      padding-left: 25px;
+    }
+
+    .schedule-info p {
+      margin: 8px 0;
+    }
+
+    .schedule-info b {
+      color: #ef4444;
+    }
+
+    .schedule-note {
+      text-align: center;
+      font-size: 24px;
+      font-weight: bold;
+      color: #fca5a5;
+      transform: rotate(-5deg);
+    }
+
+    /* HIGHLIGHTS */
+    .gallery {
+      margin-bottom: 60px;
+    }
+
+    .gallery h3 {
+      font-size: 28px;
+      margin-bottom: 25px;
+      border-left: 6px solid #ef4444;
+      padding-left: 15px;
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .video-item {
+      background: #141e30;
+      border: 1px solid #293449;
+      border-radius: 12px;
+      overflow: hidden;
+      transition: 0.3s;
+    }
+
+    .video-item:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 10px 25px rgba(239, 68, 68, 0.2);
+    }
+
+    .video-item img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .video-info {
+      padding: 15px;
+    }
+
+    .video-info h4 {
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    .video-info p {
+      font-size: 12px;
+      color: #94a3b8;
+    }
+
+    /* SUBSCRIBE */
+    .subscribe {
+      text-align: center;
+      margin-top: 50px;
+      padding: 35px;
+      background: #141e30;
+      border-radius: 15px;
+      border: 1px solid #293449;
+    }
+
+    .subscribe h2 {
+      margin-bottom: 10px;
+    }
+
+    .subscribe p {
+      color: #94a3b8;
+      margin-bottom: 20px;
+    }
+
+    .subscribe-btn {
+      display: inline-block;
+      background: #dc2626;
+      color: white;
+      padding: 13px 28px;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 8px;
+      transition: 0.3s;
+    }
+
+    .subscribe-btn:hover {
+      background: #b91c1c;
+      transform: scale(1.05);
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #64748b;
+      background: #080d18;
+      font-size: 13px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1000px) {
+      .profile-section {
+        grid-template-columns: 1fr;
+      }
+
+      .video-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .schedule {
+        grid-template-columns: 1fr;
+      }
+
+      .schedule-info {
+        border-left: none;
+        border-top: 2px solid #ef4444;
+        padding: 15px 0 0;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .navbar {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+      }
+
+      .nav-menu {
+        gap: 18px;
+      }
+
+      .bio {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .bio img {
+        width: 100%;
+        height: 280px;
+      }
+
+      .bio-content h2 {
+        font-size: 24px;
+      }
+
+      .video-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .video-item img {
+        height: 220px;
+      }
+
+      .hero img {
+        min-height: 220px;
+      }
+
+      .gallery h3 {
+        font-size: 23px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Promo Banner -->
+  <div class="top-banner">
+    ▶ SUBSCRIBE & JOIN MEMBERSHIP — SUPPORT WINDAH BASUDARA!
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="#" class="nav-logo">WINDAH BASUDARA</a>
+
+    <ul class="nav-menu">
+      <li><a href="#home">HOME</a></li>
+      <li><a href="#videos">VIDEOS</a></li>
+      <li><a href="#about">ABOUT</a></li>
+    </ul>
+  </nav>
+
+  <main>
+
+    <!-- Profile Section -->
+    <section class="profile-section" id="about">
+
+      <div class="bio">
+        <img src="images1.jpg"
+             alt="Foto profil streamer">
+
+        <div class="bio-content">
+          <h2>Windah Basudara <span class="verified">✔</span></h2>
+          <h4>Streamer • Content Creator • Gaming Legend</h4>
+
+          <p>
+            Halo semua! Saya Windah Basudara, seorang content creator
+            gaming yang dikenal dengan gameplay seru, reaksi lucu,
+            dan berbagai petualangan di dunia game.
+          </p>
+
+          <p>
+            Di sini kita akan bermain berbagai macam game mulai dari
+            game santai, game horor, RPG, hingga game yang penuh
+            tantangan. Jangan lupa subscribe dan ikut seru-seruan!
+          </p>
+
+          <p><b>Terima kasih sudah mendukung Windah! ❤️</b></p>
+        </div>
+      </div>
+
+      <!-- Hero Banner -->
+      <div class="hero" id="home">
+        <img src="images6.jpg"
+             alt="Windah Basudara gaming banner">
+
+        <span class="live-badge">● LIVE NOW</span>
+      </div>
+
+    </section>
+
+    <!-- Streaming Schedule -->
+    <section class="schedule">
+
+      <div class="schedule-title">
+        <span class="icon">🎮</span>
+        <div>
+          <h3>Jadwal Streaming</h3>
+          <p>Biasanya live di:</p>
+        </div>
+      </div>
+
+      <div class="schedule-info">
+        <p>📅 <b>Setiap Hari</b> : 18.00 - 00.00 WIB (Variabel)</p>
+        <p>🎮 <b>Game Favorit</b> : Minecraft, Horror, RPG, dll.</p>
+        <p>⭐ <b>Community</b> : Jangan lupa mampir ya!</p>
+      </div>
+
+      <div class="schedule-note">
+        See you<br>in stream!
+      </div>
+
+    </section>
+
+    <!-- Highlights -->
+    <section class="gallery" id="videos">
+
+      <h3>▶ Latest Highlights</h3>
+
+      <div class="video-grid">
+
+        <figure class="video-item">
+          <img src="images2.jpg"
+               alt="Gaming highlight Minecraft">
+
+          <figcaption class="video-info">
+            <h4>Minecraft — Petualangan Baru!</h4>
+            <p>Gaming • Highlight</p>
+          </figcaption>
+        </figure>
+
+        <figure class="video-item">
+          <img src="images3.jpg"
+               alt="Gaming highlight Resident Evil">
+
+          <figcaption class="video-info">
+            <h4>Resident Evil 4 — Game Horor!</h4>
+            <p>Horror • Highlight</p>
+          </figcaption>
+        </figure>
+
+        <figure class="video-item">
+          <img src="images4.jpg"
+               alt="Gaming highlight">
+
+          <figcaption class="video-info">
+            <h4>Game Stumble Guys — Gameplay Kocak!</h4>
+            <p>Funny Moments • Highlight</p>
+          </figcaption>
+        </figure>
+
+        <figure class="video-item">
+          <img src="images5.jpg"
+               alt="Gaming highlight RPG">
+
+          <figcaption class="video-info">
+            <h4>RPG — Petualangan Epik!</h4>
+            <p>Adventure • Highlight</p>
+          </figcaption>
+        </figure>
+
+      </div>
+    </section>
+
+    <!-- Subscribe -->
+    <section class="subscribe">
+      <h2>Jangan Sampai Ketinggalan!</h2>
+      <p>Dukung Windah Basudara dengan subscribe channel YouTube.</p>
+
+      <a class="subscribe-btn"
+         href="https://www.youtube.com/@WindahBasudara"
+         target="_blank">
+        ▶ SUBSCRIBE YOUTUBE
+      </a>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    © 2026 Windah Basudara Fan Profile | Made with ❤️
+  </footer>
+ 
+</body>
+</html>
