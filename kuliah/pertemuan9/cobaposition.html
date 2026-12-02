@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Coba Position</title>
+  </head>
+  <style>
+    .kotak {
+      width: 150px;
+      height: 167px;
+      position: absolute;
+    }
+
+    .kotak1 {
+      background-color: rgb(239, 21, 28);
+      z-index: 1;
+    }
+
+    .kotak2 {
+      background-color: rgb(54, 4, 148);
+      z-index: 2;
+      top: 75px;
+      left: 75px;
+    }
+
+    .kotak3 {
+      background-color: rgb(1, 145, 15);
+      top: 150px;
+      left: 150px;
+    }
+  </style>
+  <body>
+    <div class="pembungkus">
+      <div class="kotak kotak1">kotak1</div>
+      <div class="kotak kotak2">kotak2</div>
+      <div class="kotak kotak3">kotak3</div>
+    </div>
+  </body>
+</html>
